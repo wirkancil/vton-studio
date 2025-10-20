@@ -1,14 +1,17 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Remove hard-coded path for Vercel compatibility
+  // Configure workspace root for Vercel compatibility
+  outputFileTracingRoot: '/Users/mac/Documents/AI Project/vton-GLM',
+
   turbopack: process.env.NODE_ENV === 'development' ? {
     // Only enable turbopack root in development
   } : undefined,
 
   // Environment variables that should be available on the client side
   env: {
-    NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
+    NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
+    NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
   },
 
   // Image domains (add your external image domains here)
